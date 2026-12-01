@@ -1,6 +1,6 @@
 {
-  "name": "WG-Board",
-  "short_name": "WG-Board",
+  "name": "Die Box",
+  "short_name": "Die Box",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",

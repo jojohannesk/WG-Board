@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
-<title>WG-Board</title>
+<title>Die Box</title>
 <style>
   :root {
     --bg: #17132a; --dots: #2a2348; --panel: #221c3d; --panel2: #2e2752; --ink: #0c0918;
@@ -55,9 +55,21 @@
 
   /* ---------- Kopfzeile ---------- */
   header { display: flex; align-items: center; gap: 18px; padding: 16px 26px 6px; }
-  .logo { font: 700 38px/1 var(--display); letter-spacing: 1px; display: flex; }
-  .logo span { display: inline-block; text-shadow: 3px 3px 0 var(--ink); }
-  .logo span:nth-child(odd) { rotate: -6deg; } .logo span:nth-child(even) { rotate: 5deg; translate: 0 2px; }
+  /* Logo: "Die" + ein kleiner Karton mit Klebeband, in dem "Box" steht */
+  .logo { display: flex; align-items: center; gap: 8px; font-family: var(--display); font-weight: 700; }
+  .logo .die { font-size: 30px; color: var(--pink); text-shadow: 3px 3px 0 var(--ink); rotate: -8deg; translate: 0 -4px; }
+  .logo .box {
+    position: relative; display: flex; padding: 6px 14px 4px; rotate: 3deg;
+    background: #d9a066; border: 3px solid var(--ink); border-radius: 8px; box-shadow: 4px 4px 0 var(--ink);
+  }
+  .logo .box::before { /* Klebeband quer über den Deckel */
+    content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 18px; translate: -50% 0;
+    background: rgba(255, 240, 200, .45); border-left: 2px solid rgba(12, 9, 24, .25); border-right: 2px solid rgba(12, 9, 24, .25);
+  }
+  .logo .box span { position: relative; display: inline-block; font-size: 36px; line-height: 1; color: var(--dark); }
+  .logo .box span:nth-child(1) { rotate: -6deg; } .logo .box span:nth-child(2) { rotate: 4deg; translate: 0 2px; } .logo .box span:nth-child(3) { rotate: -3deg; }
+  .logo:active .box { animation: wobble .5s; }
+  @keyframes wobble { 25% { rotate: -4deg; } 50% { rotate: 7deg; } 75% { rotate: 0deg; } }
   .timebox {
     margin-left: 10px; background: var(--panel); border: 3px solid var(--ink); border-radius: 16px;
     padding: 6px 16px; box-shadow: 4px 4px 0 var(--ink); rotate: -1.5deg; display: flex; align-items: baseline; gap: 12px;
@@ -286,7 +298,7 @@
 </head>
 <body>
   <header>
-    <div class="logo" aria-label="WG-Board"></div>
+    <div class="logo" aria-label="Die Box"><span class="die">Die</span><span class="box"><span>B</span><span>o</span><span>x</span></span></div>
     <div class="timebox"><span class="clock" id="clock">--:--</span><span class="date" id="date"></span></div>
     <div class="spacer"></div>
     <button class="lang" id="langBtn" data-a="lang" aria-label="Sprache / Language"><span class="de">DE</span><span class="en">EN</span></button>
@@ -318,7 +330,7 @@ const T = {
     needMembers: 'Zuerst die WG-Mitglieder anlegen',
     addPh: 'Was fehlt?', add: 'Drauf damit',
     hint: 'Antippen zum Auswählen, dann „Gekauft“. Sachen aus einem Einkauf zusammen auswählen.',
-    emptyTitle: 'Alles da!', emptySub: 'Der Kühlschrank ist stolz auf euch.',
+    emptyTitle: 'Alles da!', emptySub: 'Der Kühlschrank der Box ist stolz auf euch.',
     selected: n => `${n} ausgewählt`, cancel: 'Abbrechen', bought: 'Gekauft',
     today: 'heute', yesterday: 'seit gestern', days: n => `seit ${n} Tagen`,
     round: 'Aktuelle Runde', since: d => `seit ${d}`, sinceStart: 'seit Beginn',
@@ -346,7 +358,7 @@ const T = {
     quickTitle: 'Schnellauswahl (eine Sache pro Zeile)', quickSaved: 'Schnellauswahl gespeichert',
     backup: 'Backup', backupInfo: 'Die Daten liegen nur auf diesem Tablet. Speichert am besten nach jeder Runde ein Backup.',
     exportBtn: 'Backup herunterladen', importBtn: 'Backup einspielen',
-    invalidBackup: 'Diese Datei ist kein gültiges WG-Board-Backup.',
+    invalidBackup: 'Diese Datei ist kein gültiges Backup der Box.',
     importQ: 'Backup einspielen? Die aktuellen Daten auf dem Tablet werden dadurch ersetzt.', importOk: 'Einspielen', imported: 'Backup eingespielt',
     danger: 'Gefahrenzone', wipe: 'Alle Daten löschen',
     wipeQ1: 'Wirklich ALLE Daten löschen (Liste, Einkäufe, Runden, Mitglieder)?', wipeQ2: 'Ganz sicher? Ohne Backup ist das endgültig.',
@@ -359,7 +371,7 @@ const T = {
     needMembers: 'Add your flatmates first',
     addPh: "What's missing?", add: 'Add it',
     hint: 'Tap to select, then "Bought". Pick everything from one trip together.',
-    emptyTitle: 'All stocked up!', emptySub: 'The fridge is proud of you.',
+    emptyTitle: 'All stocked up!', emptySub: 'The Box fridge is proud of you.',
     selected: n => `${n} selected`, cancel: 'Cancel', bought: 'Bought',
     today: 'today', yesterday: 'since yesterday', days: n => `for ${n} days`,
     round: 'This round', since: d => `since ${d}`, sinceStart: 'since the start',
@@ -387,7 +399,7 @@ const T = {
     quickTitle: 'Quick picks (one per line)', quickSaved: 'Quick picks saved',
     backup: 'Backup', backupInfo: 'Your data only lives on this tablet. Best to save a backup after every round.',
     exportBtn: 'Download backup', importBtn: 'Restore backup',
-    invalidBackup: "This file isn't a valid WG-Board backup.",
+    invalidBackup: "This file isn't a valid Die Box backup.",
     importQ: 'Restore this backup? It replaces the current data on the tablet.', importOk: 'Restore', imported: 'Backup restored',
     danger: 'Danger zone', wipe: 'Delete all data',
     wipeQ1: 'Really delete ALL data (list, purchases, rounds, flatmates)?', wipeQ2: 'Absolutely sure? Without a backup this is permanent.',
@@ -529,8 +541,6 @@ function periodStart() {
 /* ---------- Rendering ---------- */
 function renderHeader() {
   document.documentElement.lang = lang;
-  $('.logo').innerHTML = [...'WG-Board'].map((c, i) =>
-    `<span style="color:${['#ffd166', '#ff6fae', '#6ecbff', '#5ee6b0', '#b79cff', '#ff9f5a', '#ffd166', '#ff6fae'][i]}">${c}</span>`).join('');
   $('#langBtn').dataset.lang = lang;
   $('#settleBtn').innerHTML = I.receipt + t('settle');
   $('#settingsBtn').innerHTML = I.sliders;
@@ -817,7 +827,7 @@ function exportData() {
   const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `wg-board-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  a.download = `die-box-backup-${new Date().toISOString().slice(0, 10)}.json`;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }

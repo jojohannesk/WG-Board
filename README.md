@@ -1,4 +1,4 @@
-# WG-Board: Einkaufsliste + Abrechnung fürs Küchen-Tablet
+# Die Box: WG-Einkaufsliste + Abrechnung fürs Küchen-Tablet
 
 Eine einzelne Web-App (`index.html`) für das Xiaomi Pad 6 in der Küche.
 Ihr tragt ein, was fehlt, hakt beim Einkaufen ab, wer gekauft hat und was es gekostet hat.
